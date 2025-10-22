@@ -41,7 +41,17 @@ def login():
 @app.route('/dashboard')
 def dashboard():
     if 'email' in session:
-        return render_template('dashboard.html', patientname = session.get("name"))
+        latest_data = sensor_collection.find_one(sort=[("timestamp",-1)])
+        if latest_data:
+            leukocytes_data = latest_data["leukocytes"]
+            nitrite_data = latest_data["nitrite"]
+            ph_data = latest_data["ph"]
+            uti_result = latest_data["result"]
+
+        else:
+            leukocytes_data = nitrite_data = ph_data = uti_result = "No data"
+        return render_template('dashboard.html', patientname = session.get("name"), leukocytes = leukocytes_data, nitrite = nitrite_data, ph = ph_data, uti = uti_result)
+
     else:
         return redirect(url_for('home'))
     
@@ -137,7 +147,7 @@ def detect_uti(data): #helper function to detect uti
         return "Mild risk of UTI"
     
     elif nitrite_status == "Positive" and leukocyte_status == "Postive" and ph_value >= 8.0:
-        return "UTI detected."
+        return "Positive. UTI detected."
 
     else:
         return "Normal. No risk of UTI."
@@ -171,6 +181,25 @@ def upload():
     sensor_collection.insert_one(sensor_record)
 
     return jsonify({"message" : "Data written successfully."})
+
+@app.route('/fetch_latest_data')
+def fetch_latest_data():
+    latest_data = sensor_collection.find_one(sort=[("timestamp",-1)])
+
+    if not latest_data:
+        return jsonify({"message" : "No data retrieved from the database."})
+    
+    else:
+        latest_data["timestamp"] = latest_data["timestamp"].strftime("%Y-%m-%d %H:%M:%S")
+        latest_data["_id"] = str(latest_data["_id"])
+        response_data = {
+            "leukocytes" : latest_data["leukocytes"],
+            "nitrite" : latest_data["nitrite"],
+            "ph" : latest_data["ph"],
+            "result" : latest_data["result"]
+        }
+
+        return jsonify(response_data)
 
 
 if (__name__) == '__main__':

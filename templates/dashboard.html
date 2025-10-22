@@ -150,15 +150,16 @@
         }
 
         .test-value {
-            font-size: 36px;
+            font-size: 24px;
             font-weight: bold;
             color: #4CAF50;
             margin: 10px 0;
+            text-align: center;
         }
 
         .test-chart {
             height: 80px;
-            background: linear-gradient(90deg, #e8f5e8, #4CAF50);
+            background: linear-gradient(90deg, #e8f5e8);
             border-radius: 10px;
             position: relative;
             overflow: hidden;
@@ -543,9 +544,11 @@
                         <span class="test-name">Leukocytes</span>
                         
                     </div>
-                    <div class="test-value" data-test="leukocytes">{{leukocytes}}</div>
+                    
                     <div class="test-chart">
-                        <div class="chart-line"></div>
+                        <div class="test-value" data-test="leukocytes">{{leukocytes}}</div>
+                        <div class="chart-line">   
+                        </div>
                     </div>
                 </div>
 
@@ -554,8 +557,9 @@
                         <span class="test-name">pH Level</span>
                         
                     </div>
-                    <div class="test-value" data-test="ph">{{ph}}</div>
+                    
                     <div class="test-chart">
+                        <div class="test-value" data-test="ph">{{ph}}</div>
                         <div class="chart-line"></div>
                     </div>
                 </div>
@@ -565,8 +569,9 @@
                         <span class="test-name">Nitrites</span>
                         
                     </div>
-                    <div class="test-value" data-test="nitrite">{{nitrite}}</div>
+                    
                     <div class="test-chart">
+                        <div class="test-value" data-test="nitrite">{{nitrite}}</div>
                         <div class="chart-line"></div>
                     </div>
                 </div>
@@ -576,8 +581,9 @@
                         <span class="test-name">UTI Risk</span>
                         
                     </div>
-                    <div class="test-value" data-test="uti">{{uti}}</div>
+                    
                     <div class="test-chart">
+                        <div class="test-value" data-test="uti">{{uti}}</div>
                         <div class="chart-line"></div>
                     </div>
                 </div>
@@ -708,8 +714,27 @@ document.addEventListener('DOMContentLoaded', function() {
         updateDateTime();
         setInterval(updateDateTime, 60000); // Update every minute
 
+function updateDashboard() {
+    fetch('/fetch_latest_data')
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                console.log(data.message);
+                return;
+            }
 
-       
+            document.querySelector('[data-test="leukocytes"]').textContent = data.leukocytes;
+            document.querySelector('[data-test="ph"]').textContent = data.ph;
+            document.querySelector('[data-test="nitrite"]').textContent = data.nitrite;
+            document.querySelector('[data-test="uti"]').textContent = data.result;
+        })
+        .catch(err => console.error("Error fetching latest data:", err));
+}
+
+// Call on load and every 2 minutes
+updateDashboard();
+setInterval(updateDashboard, 120000);
+
 
     </script>
     
