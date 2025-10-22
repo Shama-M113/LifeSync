@@ -1,0 +1,25 @@
+Used mongo atlas for database with the free tier that gives 512 MB of free storage.
+
+username: rizwanarrf password : 4xJVH3TMxXfy26RC
+database name : LifeSync-database
+collection name : Lifesync-collection
+db access allowed from any IP.
+
+db connection string
+mongodb+srv://rizwanarrf:4xJVH3TMxXfy26RC@cluster0.ibapuk9.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+
+Collection to store sensor readings : LifeSync-sensor-module-data
+
+DEMO SENOSR READING FOR TESTING PURPOSE:
+Leukocytes: 64, 89, 86 => Neutral
+Nitrite: 58, 96, 89 => Positive
+pH: 61, 93, 88 => 8.5
+
+Reference threshold values:
+Nitrite negative 73,103, 79
+Positive 75,96,83
+
+Leukocytes negative/neutral 86 97 66
+Positive 97 82 71
+
+pH for UTI > 8.0 
