@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Medical Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ecf0f1;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #45a049;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: #3d8b40;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(69, 160, 73, 0.3);
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #45a049;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #bdc3c7;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .faq-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .faq-question {
+            background: #45a049;
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #3d8b40;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            line-height: 1.6;
+            color: #ecf0f1;
+            margin-bottom: 15px;
+        }
+
+        .faq-answer ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .faq-answer li {
+            margin-bottom: 8px;
+            color: #bdc3c7;
+        }
+
+        .contact-section {
+            background: rgba(69, 160, 73, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+            border: 1px solid rgba(69, 160, 73, 0.3);
+        }
+
+        .contact-section h3 {
+            color: #45a049;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .contact-section p {
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+
+        .contact-button {
+            background: #45a049;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .contact-button:hover {
+            background: #3d8b40;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(69, 160, 73, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .faq-section {
+                padding: 20px;
+            }
+
+            .faq-question {
+                padding: 15px;
+                font-size: 1rem;
+            }
+
+            .faq-answer.active {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .faq-section {
+                padding: 15px;
+            }
+
+            .back-button {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+
+            .back-button {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+           <button class="back-button" id = "backBtn">Back to Dashboard</button>
+        </div>
+
+        <h1 class="page-title">Frequently Asked Questions</h1>
+        <p class="page-subtitle">Find answers to common questions about our medical dashboard platform</p>
+
+        <div class="faq-section">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What is the LifeSync Dashboard platform?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>The LifeSync Dashboard is a comprehensive health monitoring platform designed to help patients and care givers track UTI risks and history via the diaper in one centralized location.</p>
+                    <p>Our platform provides real-time monitoring of key UTI indicators including leukocyet levels, pH and nitrite levels to support better healthcare decisions.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I interpret my test results?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Test results are displayed with clear indicators:</p>
+                    <ul>
+                        <li><strong>Normal:</strong> Results within healthy ranges</li>
+                        <li><strong>Low/High:</strong> Results outside normal ranges that may need attention</li>
+                        <li><strong>Critical:</strong> Results requiring immediate medical consultation</li>
+                    </ul>
+                    <p>Always consult with your healthcare provider for proper interpretation of your specific results.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How often should I check my dashboard?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>The frequency depends on your health condition and doctor's recommendations:</p>
+                    <ul>
+                        <li><strong>Daily:</strong> For patients with chronic conditions requiring close monitoring</li>
+                        <li><strong>Weekly:</strong> For general health maintenance and trend tracking</li>
+                        <li><strong>As needed:</strong> When symptoms occur or before medical appointments</li>
+                    </ul>
+                    <p>Your healthcare provider will advise the best monitoring schedule for your specific needs.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is my medical data secure and private?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, we take data security very seriously. Our platform implements:</p>
+                    <ul>
+                        <li>End-to-end encryption for all data transmission</li>
+                        <li>Regular security audits and updates</li>
+                    </ul>
+                    <p>Your medical information is never shared without your explicit consent and only with authorized healthcare providers.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I share my data with my doctor?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes. You may:</p>
+                    <ul>
+                        <li>Generate comprehensive health reports for appointments</li>
+                        <li>Export data in various formats (PDF, CSV)</li>
+                        <li>Share specific test results or trends</li>
+                        <li>Grant temporary access to healthcare providers</li>
+                    </ul>
+                    <p>This helps your doctor make more informed decisions about your care.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What should I do if I see concerning results?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>If you notice concerning results or trends:</p>
+                    <ul>
+                        <li>Don't panic - single abnormal readings can have various causes</li>
+                        <li>Contact your healthcare provider for professional interpretation</li>
+                        <li>Document any symptoms or changes you've noticed</li>
+                        <li>Follow up with additional testing if recommended</li>
+                    </ul>
+                    <p>The dashboard is a monitoring tool, not a diagnostic device. Always consult healthcare professionals for medical advice.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I update my profile information?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>To update your profile information:</p>
+                    <ul>
+                        <li>Click on the Profile icon in the sidebar</li>
+                        <li>Select "Edit Profile" from the menu</li>
+                        <li>Update your personal information, contact details, or emergency contacts</li>
+                        <li>Save changes to update your profile</li>
+                    </ul>
+                    <p>Keep your information current to ensure accurate health tracking and emergency contact availability.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I access the platform on mobile devices?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! Our platform is fully responsive and works seamlessly on:</p>
+                    <ul>
+                        <li>Smartphones (iOS and Android)</li>
+                        <li>Tablets and iPads</li>
+                        <li>Desktop computers</li>
+                        <li>Laptops and notebooks</li>
+                    </ul>
+                    <p>The interface automatically adapts to your screen size for optimal viewing and interaction.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h3>Still have questions?</h3>
+            <p>Our support team is here to help you with any additional questions or concerns. <br> </p>
+            <span>
+                ✉️ Mail : nethra@gmail.com | rida@gmail.com | shama@gmail.com <br>
+                📞 Phone : +91 12345 67890 <br>
+                🏠 Address : CR-508, 5th Floor, PJA Block, B.M.S College of Engineering
+            </span>
+        </div>
+    </div>
+
+    <script>
+
+        document.getElementById("backBtn").addEventListener('click', function(){
+            window.location.href = '/backToDashboard'
+        })
+
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            const allAnswers = document.querySelectorAll('.faq-answer');
+            const allToggles = document.querySelectorAll('.faq-toggle');
+            
+            // Close all other FAQs
+            allAnswers.forEach((item, index) => {
+                if (item !== answer) {
+                    item.classList.remove('active');
+                    allToggles[index].textContent = '+';
+                    allToggles[index].style.transform = 'rotate(0deg)';
+                }
+            });
+            
+            // Toggle current FAQ
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                toggle.textContent = '+';
+                toggle.style.transform = 'rotate(0deg)';
+            } else {
+                answer.classList.add('active');
+                toggle.textContent = '−';
+                toggle.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                setTimeout(() => {
+                    this.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'nearest' 
+                    });
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            /* Removed padding to make full-width */
+        }
+
+        /* Updated container to be full-width without rounded corners */
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background: rgba(45, 55, 72, 0.95);
+            /* Removed border-radius for full-height sidebar */
+            padding: 20px 0;
+            width: 80px;
+            transition: width 0.3s ease;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+        }
+
+        .sidebar:hover {
+            width: 250px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .sidebar-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-item.active {
+            background: rgba(76, 175, 80, 0.3);
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            fill: white;
+            flex-shrink: 0;
+        }
+
+        .sidebar-text {
+            color: white;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar:hover .sidebar-text {
+            opacity: 1;
+        }
+
+        /* Updated main content to take full remaining width */
+        .main-content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .greeting {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .datetime {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .tests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .test-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .test-frequency {
+            font-size: 12px;
+            color: #666;
+            background: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 10px;
+        }
+
+        .test-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+
+        .test-chart {
+            height: 80px;
+            background: linear-gradient(90deg, #e8f5e8, #4CAF50);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .resources-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            /* Set all resource items to use #45a049 background with white text */
+            background: #45a049 !important;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #45a049 !important;
+        }
+
+        .resource-item:hover {
+            /* Keep same green color on hover, just add slight opacity change */
+            background: #3d8b40 !important;
+            border-color: #3d8b40 !important;
+            transform: translateY(-2px);
+        }
+
+        .resource-icon {
+            width: 40px;
+            height: 40px;
+            /* Set all resource icons to use the same green background */
+            background: #2e7d32 !important;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .resource-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .resource-info h4 {
+            font-weight: bold;
+            /* Set all resource titles to white text */
+            color: white !important;
+            margin-bottom: 5px;
+        }
+
+        .resource-info p {
+            font-size: 12px;
+            /* Set all resource descriptions to white text */
+            color: white !important;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(45, 55, 72, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            background: #4CAF50;
+        }
+
+        /* Dark theme */
+        body.dark-theme {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body.dark-theme .main-content {
+            background: rgba(30, 30, 30, 0.95);
+            color: white;
+        }
+
+        body.dark-theme .test-card {
+            background: rgba(40, 40, 40, 0.9);
+            color: white;
+        }
+
+        body.dark-theme .resources-section {
+            background: rgba(40, 40, 40, 0.9);
+            color: white;
+        }
+
+        /* Remove dark theme overrides for resource items to maintain consistent green color */
+        body.dark-theme .resource-item {
+            background: #45a049 !important;
+            color: white !important;
+            border: 2px solid #45a049 !important;
+        }
+
+        /* Ensure resource titles stay white in dark mode */
+        body.dark-theme .resource-item h4 {
+            color: white !important;
+        }
+
+        /* Ensure resource descriptions stay white in dark mode */
+        body.dark-theme .resource-item p {
+            color: white !important;
+        }
+
+        body.dark-theme .section-title {
+            color: white;
+        }
+
+        body.dark-theme .test-name {
+            color: white;
+        }
+
+        /* Added responsive design for mobile devices */
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .greeting {
+                font-size: 22px;
+            }
+            
+            .datetime {
+                font-size: 14px;
+            }
+            
+            .tests-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .test-card {
+                padding: 15px;
+            }
+            
+            .test-value {
+                font-size: 28px;
+            }
+            
+            .resources-section {
+                padding: 20px;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .resource-item {
+                padding: 12px;
+            }
+            
+            .resource-icon {
+                width: 35px;
+                height: 35px;
+                margin-right: 12px;
+            }
+            
+            .sidebar {
+                width: 100%;
+                min-height: 60px;
+                padding: 5px 0;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+            }
+            
+            .sidebar:hover {
+                width: 100%;
+            }
+            
+            .sidebar-item {
+                flex-direction: column;
+                padding: 8px;
+                margin: 0;
+                text-align: center;
+            }
+            
+            .sidebar-icon {
+                margin-right: 0;
+                margin-bottom: 4px;
+            }
+            
+            .sidebar-text {
+                opacity: 1;
+                font-size: 10px;
+            }
+        }
+
+        /* Tablet styles */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: row;
+            }
+            
+            .sidebar {
+                width: 70px;
+                min-height: 100vh;
+            }
+            
+            .sidebar:hover {
+                width: 200px;
+            }
+            
+            .main-content {
+                padding: 25px;
+            }
+            
+            .tests-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+            
+            .resources-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .greeting {
+                font-size: 24px;
+            }
+        }
+
+        /* Desktop styles */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .tests-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .resources-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Large desktop styles */
+        @media (min-width: 1025px) {
+            .tests-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .resources-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .main-content {
+                padding: 40px;
+            }
+        }
+
+        /* Added landscape orientation support for mobile devices */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .dashboard-container {
+                flex-direction: row;
+            }
+            
+            .sidebar {
+                width: 60px;
+                min-height: 100vh;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 10px 0;
+            }
+            
+            .sidebar:hover {
+                width: 180px;
+            }
+            
+            .sidebar-item {
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 10px;
+                margin: 2px 0;
+            }
+            
+            .sidebar-icon {
+                margin-right: 10px;
+                margin-bottom: 0;
+            }
+            
+            .sidebar-text {
+                font-size: 14px;
+            }
+            
+            .tests-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Added high DPI display support */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .test-card,
+            .resources-section {
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    
+    <div class="dashboard-container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-item active">
+                <svg class="sidebar-icon" viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <span class="sidebar-text" id = "profile" style="cursor: pointer";>Profile</span>
+            </div>
+            <div class="sidebar-item">
+                <svg class="sidebar-icon" viewBox="0 0 24 24">
+                    <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                </svg>
+                <span class="sidebar-text">Patient History</span>
+            </div>
+            <!-- Replaced night theme with notifications -->
+            <div class="sidebar-item">
+                <svg class="sidebar-icon" viewBox="0 0 24 24">
+                    <path d="M12,2A2,2 0 0,1 14,4V5.1C16.84,5.57 19,8.03 19,11V16L21,18V19H3V18L5,16V11C5,8.03 7.16,5.57 10,5.1V4A2,2 0 0,1 12,2M14,22A2,2 0 0,1 12,20H14A2,2 0 0,1 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z"/>
+                </svg>
+                <span class="sidebar-text">Notifications</span>
+            </div>
+            <div class="sidebar-item">
+                <svg class="sidebar-icon" viewBox="0 0 24 24">
+                    <path d="M16,17V14H9V10H16V7L21,12L16,17M14,2A2,2 0 0,1 16,4V6H14V4H5V20H14V18H16V20A2,2 0 0,1 14,22H5A2,2 0 0,1 3,20V4A2,2 0 0,1 5,2H14Z"/>
+                </svg>
+                <span class="sidebar-text" id = "logout" style="cursor: pointer;">Logout</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div class="greeting">Hello, {{patientname}}! 👋</div>
+                <div class="datetime" id="datetime"></div>
+            </div>
+
+            <div class="section-title">Recent Tests</div>
+            <div class="tests-grid">
+                <div class="test-card">
+                    <div class="test-header">
+                        <span class="test-name">Leukocytes</span>
+                        
+                    </div>
+                    <div class="test-value" data-test="leukocytes">{{leukocytes}}</div>
+                    <div class="test-chart">
+                        <div class="chart-line"></div>
+                    </div>
+                </div>
+
+                <div class="test-card">
+                    <div class="test-header">
+                        <span class="test-name">pH Level</span>
+                        
+                    </div>
+                    <div class="test-value" data-test="ph">{{ph}}</div>
+                    <div class="test-chart">
+                        <div class="chart-line"></div>
+                    </div>
+                </div>
+
+                <div class="test-card">
+                    <div class="test-header">
+                        <span class="test-name">Nitrites</span>
+                        
+                    </div>
+                    <div class="test-value" data-test="nitrite">{{nitrite}}</div>
+                    <div class="test-chart">
+                        <div class="chart-line"></div>
+                    </div>
+                </div>
+
+                <div class="test-card">
+                    <div class="test-header">
+                        <span class="test-name">UTI Risk</span>
+                        
+                    </div>
+                    <div class="test-value" data-test="uti">{{uti}}</div>
+                    <div class="test-chart">
+                        <div class="chart-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resources-section">
+                <div class="section-title">Resources</div>
+                <div class="resources-grid">
+                    <!-- Removed inline styles since CSS now handles all styling -->
+                    <div class="resource-item">
+                        <div class="resource-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,19H5V5H19V19Z"/>
+                            </svg>
+                        </div>
+                        <div class="resource-info" id="user" style="cursor: pointer;">
+                            <h4>User Guide</h4>
+                            <p>Complete guide to using the platform</p>
+                        </div>
+                    </div>
+
+                    <div class="resource-item">
+                        <div class="resource-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M15.07,11.25L14.17,12.17C13.45,12.89 13,13.5 13,15H11V14.5C11,13.39 11.45,12.39 12.17,11.67L13.41,10.41C13.78,10.05 14,9.55 14,9C14,7.89 13.1,7 12,7A2,2 0 0,0 10,9H8A4,4 0 0,1 12,5A4,4 0 0,1 16,9C16,10.25 15.07,11.25 15.07,11.25M13,19H11V17H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z"/>
+                            </svg>
+                        </div>
+                        <div class="resource-info" id="faqs" style="cursor: pointer;">
+                            <h4>FAQs</h4>
+                            <p>Frequently asked questions</p>
+                        </div>
+                    </div>
+
+                    <div class="resource-item">
+                        <div class="resource-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M14,10H19.5L14,4.5V10M5,3H15L21,9V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3M9,12H16V14H9V12M9,16H14V18H9V16Z"/>
+                            </svg>
+                        </div>
+                        <div class="resource-info" id="notes" style="cursor: pointer;">
+                            <h4>Add Notes</h4>
+                            <p>Create and manage your notes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      
+    </div>
+
+    <script>
+
+        //to handle the logout functionality
+       document.addEventListener('DOMContentLoaded', function() {
+    const logoutSpan = document.getElementById('logout');
+    if (logoutSpan) {
+        logoutSpan.addEventListener('click', function() {
+            window.location.href = '/logout';
+        });
+    }
+       });
+    
+
+document.addEventListener('DOMContentLoaded', function() {
+    const profileSpan = document.getElementById('profile');
+    if (profileSpan) {
+        profileSpan.style.cursor = 'pointer'; // ensure it looks clickable
+        profileSpan.addEventListener('click', function() {
+            window.location.href = '/profile'; // correct redirection
+        });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const faqSpan = document.getElementById('faqs');
+    if (faqSpan) {
+        faqSpan.style.cursor = 'pointer'; // ensure it looks clickable
+        faqSpan.addEventListener('click', function() {
+            window.location.href = '/faqs'; // correct redirection
+        });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const userSpan = document.getElementById('user');
+    if (userSpan) {
+        userSpan.style.cursor = 'pointer'; // ensure it looks clickable
+        userSpan.addEventListener('click', function() {
+            window.location.href = '/user'; // correct redirection
+        });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const noteSpan = document.getElementById('notes');
+    if (noteSpan) {
+        noteSpan.style.cursor = 'pointer'; // ensure it looks clickable
+        noteSpan.addEventListener('click', function() {
+            window.location.href = '/notes'; // correct redirection
+        });
+    }
+});
+
+
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('datetime').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const themeBtn = document.querySelector('.theme-toggle');
+            themeBtn.textContent = document.body.classList.contains('dark-theme') ? '☀️' : '🌙';
+        }
+
+        
+        // Initialize
+        updateDateTime();
+        setInterval(updateDateTime, 60000); // Update every minute
+
+
+       
+
+    </script>
+    
+</body>
+</html>

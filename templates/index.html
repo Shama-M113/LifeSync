@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Dashboard - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: #45a049;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .welcome-text {
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #bdc3c7;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #45a049;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(69, 160, 73, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: #95a5a6;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #45a049;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .login-btn:hover {
+            background: #3d8b40;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(69, 160, 73, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .divider span {
+            background: rgba(44, 62, 80, 0.95);
+            color: #bdc3c7;
+            padding: 0 20px;
+            font-size: 14px;
+        }
+
+        .secondary-btn {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: #45a049;
+            border: 2px solid #45a049;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .secondary-btn:hover {
+            background: #45a049;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(69, 160, 73, 0.3);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: #45a049;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            color: #3d8b40;
+            text-decoration: underline;
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toggle-form span {
+            color: #bdc3c7;
+            font-size: 14px;
+        }
+
+        .toggle-form a {
+            color: #45a049;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-form a:hover {
+            color: #3d8b40;
+            text-decoration: underline;
+        }
+
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 25px;
+                margin: 10px;
+            }
+
+            .welcome-text {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .logo-placeholder {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .login-container {
+                padding: 25px 20px;
+            }
+
+            .form-input, .login-btn, .secondary-btn {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+        }
+
+        /* Animation for form switching */
+        .form-container {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!-- Logo Section -->
+        <div class="logo-container">
+            <div class="logo-placeholder">
+                <img src="/static/lifesync-white.png" href="LifeSync Logo">
+            </div>
+            <h1 class="welcome-text">Welcome Back</h1>
+            <p class="subtitle">Sign in to access your medical dashboard</p>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="form-container active">
+
+        <form action="{{ url_for('login') }}" method="POST">
+        <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" name="Useremail" class="form-input" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="Userpassword" class="form-input" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="login-btn">Sign In</button>
+        </form>
+        
+            <div class="forgot-password">
+                <button type="button" class="secondary-btn" id="forgotPassword">Forgot Password</button>
+            </div>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <button type="button" class="secondary-btn" id="createNewAccount">Create New Account</button>
+        </div>
+
+        
+
+     
+
+    <script>
+
+        document.getElementById("createNewAccount").addEventListener('click', function(){
+            window.location.href = '/createaccount'
+        })
+
+        document.getElementById("forgotPassword").addEventListener('click', function(){
+            window.location.href = '/forgotPassword'
+        })
+
+
+
+        function showLoginForm() {
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('forgotForm').classList.remove('active');
+            
+            // Update header text
+            document.querySelector('.welcome-text').textContent = 'Welcome Back';
+            document.querySelector('.subtitle').textContent = 'Sign in to access your medical dashboard';
+        }
+
+        function showSignupForm() {
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.add('active');
+            document.getElementById('forgotForm').classList.remove('active');
+            
+            // Update header text
+            document.querySelector('.welcome-text').textContent = 'Create Account';
+            document.querySelector('.subtitle').textContent = 'Join us to access your medical dashboard';
+        }
+
+        function showForgotPassword() {
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.getElementById('forgotForm').classList.add('active');
+        }
+
+        // Form submission handlers
+        document.addEventListener('DOMContentLoaded', function(){});
+
+            // Signup form
+            document.querySelector('#signupForm form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                console.log('[v0] Signup attempt:', { name, email, password: '***' });
+                // Add your signup logic here
+                alert('Signup functionality to be integrated with Flask backend');
+            });
+
+            // Forgot password form
+            document.querySelector('#forgotForm form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('forgotEmail').value;
+                
+                console.log('[v0] Password reset request:', { email });
+                // Add your password reset logic here
+                alert('Password reset functionality to be integrated with Flask backend');
+            });
+        ;
+    </script>
+</body>
+</html>

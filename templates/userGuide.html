@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Guide - Medical Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ecf0f1;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #45a049;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-button:hover {
+            background: #3d8b40;
+            transform: translateY(-50%) translateX(-2px);
+            box-shadow: 0 4px 15px rgba(69, 160, 73, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #45a049;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .guide-content {
+            display: grid;
+            gap: 25px;
+        }
+
+        .guide-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .guide-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #45a049;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            background: #45a049;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .guide-steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .guide-steps li {
+            counter-increment: step-counter;
+            margin-bottom: 20px;
+            padding-left: 50px;
+            position: relative;
+        }
+
+        .guide-steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #45a049;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .guide-steps li h4 {
+            color: #45a049;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .guide-steps li p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: rgba(69, 160, 73, 0.1);
+            border: 1px solid rgba(69, 160, 73, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(69, 160, 73, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .feature-card h4 {
+            color: #45a049;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .tips-box {
+            background: rgba(69, 160, 73, 0.1);
+            border-left: 4px solid #45a049;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .tips-box h4 {
+            color: #45a049;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tips-box li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .tips-box li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #45a049;
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px 15px;
+                text-align: left;
+            }
+
+            .back-button {
+                position: static;
+                transform: none;
+                margin-bottom: 20px;
+                align-self: flex-start;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .guide-section {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .guide-steps li {
+                padding-left: 40px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .guide-steps li {
+                padding-left: 35px;
+            }
+
+            .guide-steps li::before {
+                width: 25px;
+                height: 25px;
+                font-size: 12px;
+            }
+
+               .back-button {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header">
+           <button class="back-button" id = "backBtn">Back to Dashboard</button>
+        </div>
+
+            <h1>User Guide</h1>
+            <p>Complete guide to using your LifeSync platform</p>
+        </div>
+
+        <div class="guide-content">
+            <!-- Getting Started Section -->
+            <div class="guide-section">
+                <h2 class="section-title">
+                    <div class="section-icon">🚀</div>
+                    Getting Started
+                </h2>
+                <ol class="guide-steps">
+                    <li>
+                        <h4>Create Your Account</h4>
+                        <p>Sign up with your email address and create a secure password. Provide your patient information including name, age, and contact details.</p>
+                    </li>
+                    <li>
+                        <h4>Complete Your Profile</h4>
+                        <p>Add essential information like blood group, gender, and emergency contact details to ensure comprehensive care.</p>
+                    </li>
+                    <li>
+                        <h4>Explore the Dashboard</h4>
+                        <p>Familiarize yourself with the main dashboard layout, including recent tests, resources, and navigation options.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Dashboard Features Section -->
+            <div class="guide-section">
+                <h2 class="section-title">
+                    <div class="section-icon">📊</div>
+                    Dashboard Features
+                </h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>Recent Tests</h4>
+                        <p>View your latest medical test results including Leukocytes, pH levels, Nitrites, and UTI risk assessments with visual indicators.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Resources Section</h4>
+                        <p>Access user guides, frequently asked questions, and add personal notes for better health management.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Profile Management</h4>
+                        <p>Update your personal information, contact details, and emergency contacts from the sidebar menu.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Dark Mode</h4>
+                        <p>Toggle between light and dark themes for comfortable viewing in different lighting conditions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Guide Section -->
+            <div class="guide-section">
+                <h2 class="section-title">
+                    <div class="section-icon">🧭</div>
+                    Navigation Guide
+                </h2>
+                <ol class="guide-steps">
+                    <li>
+                        <h4>Sidebar Navigation</h4>
+                        <p>Hover over the left sidebar to reveal navigation options including Profile, Patient History, Notifications, and Logout.</p>
+                    </li>
+                    <li>
+                        <h4>Test Results</h4>
+                        <p>Click on any test card to view detailed information and historical data for that specific test type.</p>
+                    </li>
+                    <li>
+                        <h4>Resources Access</h4>
+                        <p>Use the Resources section to access help documentation, FAQs, and create personal health notes.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Understanding Test Results Section -->
+            <div class="guide-section">
+                <h2 class="section-title">
+                    <div class="section-icon">🔬</div>
+                    Understanding Test Results
+                </h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>Leukocytes</h4>
+                        <p>White blood cells that help fight infections. Normal levels indicate a healthy immune system response.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>pH Level</h4>
+                        <p>Measures acidity/alkalinity in urine. Normal range is typically between 6.0-7.5 for healthy individuals.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Nitrites</h4>
+                        <p>Presence may indicate bacterial infection. Negative results are typically normal and healthy.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>UTI Risk</h4>
+                        <p>Overall assessment of urinary tract infection risk based on multiple test parameters and symptoms.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Management Section -->
+            <div class="guide-section">
+                <h2 class="section-title">
+                    <div class="section-icon">⚙️</div>
+                    Account Management
+                </h2>
+                <ol class="guide-steps">
+                    <li>
+                        <h4>Update Profile Information</h4>
+                        <p>Keep your personal details current by accessing the Profile section from the sidebar navigation.</p>
+                    </li>
+                    <li>
+                        <h4>Change Password</h4>
+                        <p>Regularly update your password for security. Use the "Forgot Password" option if you need to reset it.</p>
+                    </li>
+                    <li>
+                        <h4>Notification Settings</h4>
+                        <p>Manage your notification preferences through the notifications icon in the sidebar.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Tips and Best Practices Section -->
+            <div class="guide-section">
+                <h2 class="section-title">
+                    <div class="section-icon">💡</div>
+                    Tips & Best Practices
+                </h2>
+                <div class="tips-box">
+                    <h4>🎯 For Best Results</h4>
+                    <ul>
+                        <li>Check your dashboard regularly for updated test results</li>
+                        <li>Keep your profile information current and accurate</li>
+                        <li>Use the notes feature to track symptoms and observations</li>
+                        <li>Review historical data to identify health trends</li>
+                        <li>Contact your healthcare provider for result interpretation</li>
+                    </ul>
+                </div>
+                <div class="tips-box">
+                    <h4>🔒 Security Tips</h4>
+                    <ul>
+                        <li>Use a strong, unique password for your account</li>
+                        <li>Log out when using shared or public computers</li>
+                        <li>Never share your login credentials with others</li>
+                        <li>Report any suspicious account activity immediately</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Support Section -->
+            <div class="guide-section">
+                <h2 class="section-title">
+                    <div class="section-icon">🆘</div>
+                    Need Help?
+                </h2>
+                <p style="margin-bottom: 20px;">If you need additional assistance or have questions not covered in this guide:</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>FAQ Section</h4>
+                        <p>Check our comprehensive FAQ section for answers to common questions and troubleshooting tips.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Contact Support</h4>
+                        <p>Reach out to our support team through the contact information provided in your account settings.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>Healthcare Provider</h4>
+                        <p>Always consult with your healthcare provider for medical advice and result interpretation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+            document.getElementById("backBtn").addEventListener('click', function(){
+            window.location.href = '/backToDashboard'
+        })
+
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initially hide sections for animation
+        document.querySelectorAll('.guide-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Back button functionality
+        document.querySelector('.back-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            // Add a small delay for visual feedback
+            this.style.transform = 'translateY(-50%) translateX(-4px)';
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 150);
+        });
+    </script>
+</body>
+</html>
