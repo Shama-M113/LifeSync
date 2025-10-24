@@ -289,12 +289,21 @@
                             <th>Leukocytes</th>
                             <th>pH Level</th>
                             <th>Nitrites</th>
-                            <th>UTI Risk</th>
                             <th>Status</th>
                         </tr>
                     </thead>
                     <tbody id="testTableBody">
-                        <!-- Test records will be populated here -->
+                        {% if recentTests %}
+                        {% for test in recentTests %}
+                        <tr>
+                            <td>{{test.timestamp}}</td>
+                            <td>{{test.leukocytes}}</td>
+                            <td>{{test.ph}}</td>
+                            <td>{{test.nitrite}}</td>
+                            <td>{{test.result}}</td>
+                        </tr>
+                        {% endfor %}
+                        {% endif %}
                     </tbody>
                 </table>
             </div>

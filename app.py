@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, jsonify, session, flash
 from pymongo import MongoClient
 from datetime import datetime
+import requests
 #import bcrypt
 
 app = Flask(__name__)
@@ -10,7 +11,8 @@ client = MongoClient("mongodb+srv://rizwanarrf:4xJVH3TMxXfy26RC@cluster0.ibapuk9
 
 db = client["LifeSync-database"]
 collection = db["Lifesync-collection"]     #for patient data
-sensor_collection = db["LifeSync-sensor-module-data"]   #for sensor data   
+sensor_collection = db["LifeSync-sensor-module-data"]   #for sensor data  
+sms_collection = db["LifeSync-notifications"] 
 
 @app.route('/')
 def home():
@@ -151,9 +153,7 @@ def detect_uti(data): #helper function to detect uti
 
     else:
         return "Normal. No risk of UTI."
-
-
-
+    
 
 @app.route('/upload', methods = ["POST"])
 def upload():
@@ -168,6 +168,11 @@ def upload():
     ph = data["ph"]["value"]
 
     uti_result = detect_uti(data) #call the uti detection function.
+
+    #call function to send alert in case of UTI detected.
+    #if "positive" in uti_result.lower():   #must send sms
+        
+    
 
     #creating record to be inserted into the mongo db collection
     sensor_record = {
@@ -209,8 +214,13 @@ def displayPatientHistory():
 
         #finding total number of documents in the collection
         total_tests = sensor_collection.count_documents({})
-        #sensor_data = sensor_collection.find(sort=[("timestamp",-7)])
-        return render_template('patientHistory.html', patientName = session.get("name"), patientAge = session.get("age"), totalTests = total_tests)
+        sensor_data = list(sensor_collection.find().sort("timestamp",-1).limit(7))
+
+        for record in sensor_data:
+            record["_id"] = str(record["_id"])
+            record["timestamp"] = record["timestamp"].strftime("%d %b %Y, %I:%M %p")
+
+    return render_template('patientHistory.html', patientName = session.get("name"), patientAge = session.get("age"), totalTests = total_tests, recentTests = sensor_data)
 
 
 
