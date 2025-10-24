@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History - Medical Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #45a049;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            background-color: #45a049;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background-color: #3a8a3d;
+            transform: translateX(-5px);
+        }
+
+        .patient-info-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(69, 160, 73, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .patient-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(69, 160, 73, 0.1);
+            border: 1px solid rgba(69, 160, 73, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(69, 160, 73, 0.15);
+            border-color: #45a049;
+            transform: translateY(-5px);
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            font-size: 1.5rem;
+            color: #45a049;
+            font-weight: 600;
+        }
+
+        .test-records-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(69, 160, 73, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #45a049;
+            margin-bottom: 25px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow-x: auto;
+        }
+
+        .test-table thead {
+            background: rgba(69, 160, 73, 0.15);
+            border-bottom: 2px solid #45a049;
+        }
+
+        .test-table th {
+            padding: 15px;
+            text-align: left;
+            color: #45a049;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .test-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(69, 160, 73, 0.1);
+            color: #e0e0e0;
+        }
+
+        .test-table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .test-table tbody tr:hover {
+            background: rgba(69, 160, 73, 0.1);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-normal {
+            background: rgba(69, 160, 73, 0.3);
+            color: #45a049;
+            border: 1px solid #45a049;
+        }
+
+        .status-abnormal {
+            background: rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        .status-warning {
+            background: rgba(255, 193, 7, 0.3);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #b0b0b0;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .back-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .patient-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .test-table {
+                font-size: 0.9rem;
+            }
+
+            .test-table th,
+            .test-table td {
+                padding: 10px;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .patient-info-section,
+            .test-records-section {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .test-table {
+                font-size: 0.8rem;
+            }
+
+            .test-table th,
+            .test-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Patient History</h1>
+            <button class="back-btn" id="backBtn">Back to Dashboard</button>
+        </div>
+
+        <div class="patient-info-section">
+            <div class="patient-info-grid">
+                <div class="info-card">
+                    <div class="info-label">Patient Name</div>
+                    <div class="info-value" id="patientName">{{patientName}}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Age</div>
+                    <div class="info-value" id="patientAge">{{patientAge}}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Tests</div>
+                    <div class="info-value" id="totalTests">{{totalTests}}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-records-section">
+            <h2 class="section-title">
+                📋 Previous UTI Test Records
+            </h2>
+            <div style="overflow-x: auto;">
+                <table class="test-table" id="testTable">
+                    <thead>
+                        <tr>
+                            <th>Test Date</th>
+                            <th>Leukocytes</th>
+                            <th>pH Level</th>
+                            <th>Nitrites</th>
+                            <th>UTI Risk</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testTableBody">
+                        <!-- Test records will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">📭</div>
+                <p>No test records found</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("backBtn").addEventListener('click', function(){
+            window.location.href = '/backToDashboard'
+        })
+        
+    </script>
+</body>
+</html>

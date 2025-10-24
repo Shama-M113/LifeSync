@@ -200,6 +200,18 @@ def fetch_latest_data():
         }
 
         return jsonify(response_data)
+    
+@app.route('/displayPatientHistory')
+def displayPatientHistory():
+    #fetch patient name and age
+    #fetch all previous uti result data
+    if 'email' in session:
+
+        #finding total number of documents in the collection
+        total_tests = sensor_collection.count_documents({})
+        #sensor_data = sensor_collection.find(sort=[("timestamp",-7)])
+        return render_template('patientHistory.html', patientName = session.get("name"), patientAge = session.get("age"), totalTests = total_tests)
+
 
 
 if (__name__) == '__main__':

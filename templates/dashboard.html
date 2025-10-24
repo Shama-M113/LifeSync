@@ -515,7 +515,7 @@
                 <svg class="sidebar-icon" viewBox="0 0 24 24">
                     <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
                 </svg>
-                <span class="sidebar-text">Patient History</span>
+                <span class="sidebar-text" id = "patientHistory" style="cursor: pointer";>Patient History</span>
             </div>
             <!-- Replaced night theme with notifications -->
             <div class="sidebar-item">
@@ -655,6 +655,16 @@ document.addEventListener('DOMContentLoaded', function() {
         profileSpan.style.cursor = 'pointer'; // ensure it looks clickable
         profileSpan.addEventListener('click', function() {
             window.location.href = '/profile'; // correct redirection
+        });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const patientSpan = document.getElementById('patientHistory');
+    if (patientSpan) {
+        patientSpan.style.cursor = 'pointer'; // ensure it looks clickable
+        patientSpan.addEventListener('click', function() {
+            window.location.href = '/displayPatientHistory'; // correct redirection
         });
     }
 });
