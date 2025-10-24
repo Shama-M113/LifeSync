@@ -292,6 +292,10 @@
         <div class="form-group">
             <label class="form-label" for="loginPassword">Password</label>
             <input type="password" id="loginPassword" name="Userpassword" class="form-input" placeholder="Enter your password" required>
+            <div style="margin-top: 8px;">
+            <input type="checkbox" id="showPassword" onclick="togglePassword()">
+            <label for="showPassword" style="color: aliceblue;">Show Password</label>
+    </div>
         </div>
 
         <button type="submit" class="login-btn">Sign In</button>
@@ -313,6 +317,11 @@
      
 
     <script>
+
+        function togglePassword() {
+    const passwordField = document.getElementById("loginPassword");
+    passwordField.type = passwordField.type === "password" ? "text" : "password";
+}
 
         document.getElementById("createNewAccount").addEventListener('click', function(){
             window.location.href = '/createaccount'
