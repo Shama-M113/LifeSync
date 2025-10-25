@@ -2,6 +2,9 @@ from flask import Flask, render_template, request, redirect, url_for, jsonify, s
 from pymongo import MongoClient
 from datetime import datetime
 import requests
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 #import bcrypt
 
 app = Flask(__name__)
@@ -12,7 +15,7 @@ client = MongoClient("mongodb+srv://rizwanarrf:4xJVH3TMxXfy26RC@cluster0.ibapuk9
 db = client["LifeSync-database"]
 collection = db["Lifesync-collection"]     #for patient data
 sensor_collection = db["LifeSync-sensor-module-data"]   #for sensor data  
-sms_collection = db["LifeSync-notifications"] 
+email_collection = db["LifeSync-notifications"] 
 
 @app.route('/')
 def home():
@@ -139,7 +142,7 @@ def detect_uti(data): #helper function to detect uti
     nitrite_status = data["nitrite"]["status"]
     ph_value = data["ph"]["value"]
 
-    if leukocyte_status == "Postive" and nitrite_status == "Negative":
+    if leukocyte_status == "Positive" and nitrite_status == "Negative":
         return "Possible risk of UTI. Indicative of inflammation"
     
     elif leukocyte_status == "Negative" and nitrite_status == "Positive":
@@ -154,6 +157,61 @@ def detect_uti(data): #helper function to detect uti
     else:
         return "Normal. No risk of UTI."
     
+def send_email_alert():
+
+    user_details = collection.find_one()
+
+
+
+    caregiver_email = user_details.get("email")
+    patient_name = user_details.get("name")
+    caregiver_name = user_details.get("caregiverName")
+
+    subject = "Urinary Tract Infection Positive Alert"
+
+    message = f"""Dear {caregiver_name},
+        The patient {patient_name} has tested positive for UTI. A more detailed report can be obtained from the dashboard. Please consult a doctor for further guidance.
+
+        Regards,
+        LifeSync Health Monitoring System.
+        """
+    sender_email = "rizwanarrf@gmail.com"
+    sender_password = "vkohapncpzwfspyl"
+
+    msg = MIMEMultipart()
+    msg["From"] = sender_email
+    msg["To"] = caregiver_email
+    msg["Subject"] = subject
+    msg.attach(MIMEText(message,"plain"))
+
+    try:
+            with smtplib.SMTP("smtp.gmail.com",587) as server:
+                server.starttls()
+                print("TLS started")
+                server.login(sender_email, sender_password)
+                print("Logged in with given credentials")
+                server.send_message(msg)
+                print("Mail sent.")
+                status = "Sent"
+                print("Email alert sent successfully.")
+
+    except Exception as e:
+            status = "Failed"
+            print("Error sending email alert.")
+
+    email_data = {
+            "timestamp" : datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "status" : status,
+            "to" : caregiver_email,
+            "subject" : subject,
+            "message" : message.strip()
+        }
+
+    email_collection.insert_one(email_data)
+
+    return "Email sent successfully."
+
+
 
 @app.route('/upload', methods = ["POST"])
 def upload():
@@ -170,8 +228,8 @@ def upload():
     uti_result = detect_uti(data) #call the uti detection function.
 
     #call function to send alert in case of UTI detected.
-    #if "positive" in uti_result.lower():   #must send sms
-        
+    #if "positive" in uti_result.lower():  
+    send_email_alert() 
     
 
     #creating record to be inserted into the mongo db collection
@@ -186,6 +244,8 @@ def upload():
     sensor_collection.insert_one(sensor_record)
 
     return jsonify({"message" : "Data written successfully."})
+
+
 
 @app.route('/fetch_latest_data')
 def fetch_latest_data():
