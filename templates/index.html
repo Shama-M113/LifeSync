@@ -267,9 +267,41 @@
                 transform: translateY(0);
             }
         }
+
+.flash-message {
+    position: fixed;
+    top: 40px; /* move higher by reducing this value */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #45a049;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: fadeOut 4s ease-in-out forwards;
+}
+
+  .alert {
+    background-color: #45a049;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    animation: fadeIn 0.5s ease;
+  }
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
     </style>
 </head>
 <body>
+
     <div class="login-container">
         <!-- Logo Section -->
         <div class="logo-container">
@@ -333,63 +365,10 @@
 
 
 
-        function showLoginForm() {
-            document.getElementById('loginForm').classList.add('active');
-            document.getElementById('signupForm').classList.remove('active');
-            document.getElementById('forgotForm').classList.remove('active');
-            
-            // Update header text
-            document.querySelector('.welcome-text').textContent = 'Welcome Back';
-            document.querySelector('.subtitle').textContent = 'Sign in to access your medical dashboard';
-        }
+        
 
-        function showSignupForm() {
-            document.getElementById('loginForm').classList.remove('active');
-            document.getElementById('signupForm').classList.add('active');
-            document.getElementById('forgotForm').classList.remove('active');
-            
-            // Update header text
-            document.querySelector('.welcome-text').textContent = 'Create Account';
-            document.querySelector('.subtitle').textContent = 'Join us to access your medical dashboard';
-        }
-
-        function showForgotPassword() {
-            document.getElementById('loginForm').classList.remove('active');
-            document.getElementById('signupForm').classList.remove('active');
-            document.getElementById('forgotForm').classList.add('active');
-        }
-
-        // Form submission handlers
-        document.addEventListener('DOMContentLoaded', function(){});
-
-            // Signup form
-            document.querySelector('#signupForm form').addEventListener('submit', function(e) {
-                e.preventDefault();
-                const name = document.getElementById('signupName').value;
-                const email = document.getElementById('signupEmail').value;
-                const password = document.getElementById('signupPassword').value;
-                const confirmPassword = document.getElementById('confirmPassword').value;
-                
-                if (password !== confirmPassword) {
-                    alert('Passwords do not match!');
-                    return;
-                }
-                
-                console.log('[v0] Signup attempt:', { name, email, password: '***' });
-                // Add your signup logic here
-                alert('Signup functionality to be integrated with Flask backend');
-            });
-
-            // Forgot password form
-            document.querySelector('#forgotForm form').addEventListener('submit', function(e) {
-                e.preventDefault();
-                const email = document.getElementById('forgotEmail').value;
-                
-                console.log('[v0] Password reset request:', { email });
-                // Add your password reset logic here
-                alert('Password reset functionality to be integrated with Flask backend');
-            });
-        ;
+        
+        
     </script>
 </body>
 </html>

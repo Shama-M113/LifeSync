@@ -91,6 +91,20 @@ def register():
     flash("Account created. Please sign in with new account.")
     return redirect(url_for('home'))
 
+@app.route('/createNewPassword', methods = ['POST'])
+def createNewPassword():
+    newPassword = request.form.get("newPassword")
+    confirmPassword = request.form.get("confirmPassword")
+
+    if(newPassword == confirmPassword):
+        collection.update_one({}, {"$set":{"password" : newPassword}})
+        flash("Password reset successfully!")
+        return redirect(url_for('home'))
+    else:
+        flash("Passwords do not match!")
+        return render_template('passwordConfirmation.html')
+    
+
     
 @app.route('/logout')
 def logout():
@@ -100,6 +114,16 @@ def logout():
 @app.route('/forgotPassword')
 def forgotPassword():
     return render_template('forgotPassword.html')
+
+@app.route('/resetPassword', methods = ['POST'])
+def resetPassword():
+    entered_email = request.form.get("emailId")
+    user_data = collection.find_one()
+    if user_data["email"] == entered_email:
+        return render_template('passwordConfirmation.html')
+    else:
+        flash("Incorrect Email ID")
+        return render_template('forgotPassword.html')
 
 @app.route('/profile')
 def profile():
@@ -160,9 +184,6 @@ def detect_uti(data): #helper function to detect uti
 def send_email_alert():
 
     user_details = collection.find_one()
-
-
-
     caregiver_email = user_details.get("email")
     patient_name = user_details.get("name")
     caregiver_name = user_details.get("caregiverName")
@@ -282,6 +303,12 @@ def displayPatientHistory():
 
     return render_template('patientHistory.html', patientName = session.get("name"), patientAge = session.get("age"), totalTests = total_tests, recentTests = sensor_data)
 
+@app.route('/displayNotification')
+def displayNotification():
+    if 'email' in session:
+        total_alerts = email_collection.count_documents({})
+        notification_data = list(email_collection.find().sort("timestamp",-1).limit(7))
+    return render_template('notification.html', patientName = session.get("name"), caregiverName = session.get("caregiverName"),totalAlerts = total_alerts, recentAlerts = notification_data)
 
 
 if (__name__) == '__main__':

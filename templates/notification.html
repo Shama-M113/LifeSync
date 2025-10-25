@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Summary - Medical Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .back-btn {
+            background-color: #45a049;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background-color: #3a8a3d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(69, 160, 73, 0.3);
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(69, 160, 73, 0.1);
+            border: 2px solid #45a049;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(69, 160, 73, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(69, 160, 73, 0.2);
+        }
+
+        .info-card h3 {
+            color: #45a049;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .notifications-section {
+            background: rgba(45, 45, 45, 0.8);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid rgba(69, 160, 73, 0.2);
+        }
+
+        .notifications-section h2 {
+            color: #45a049;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(30, 30, 30, 0.6);
+        }
+
+        thead {
+            background: rgba(69, 160, 73, 0.15);
+            border-bottom: 2px solid #45a049;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            color: #45a049;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(69, 160, 73, 0.1);
+            color: #e0e0e0;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(69, 160, 73, 0.08);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .status-sent {
+            background: rgba(69, 160, 73, 0.2);
+            color: #45a049;
+            border: 1px solid #45a049;
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+
+        .status-failed {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid #f44336;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .back-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+
+            .notifications-section {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+
+            .table-wrapper {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .notifications-section {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 10px 6px;
+                font-size: 0.8rem;
+            }
+
+            .status-badge {
+                padding: 4px 8px;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Dark mode - already applied */
+        body.dark-mode {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        body.dark-mode .notifications-section {
+            background: rgba(20, 20, 20, 0.8);
+        }
+
+        body.dark-mode table {
+            background: rgba(15, 15, 15, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Notification Summary</h1>
+            <button class="back-btn" id="backBtn">Back to Dashboard
+            </button>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h3>Patient Name</h3>
+                <p id="patientName">{{patientName}}</p>
+            </div>
+            <div class="info-card">
+                <h3>Caregiver Name</h3>
+                <p id="caregiverName">{{caregiverName}}</p>
+            </div>
+            <div class="info-card">
+                <h3>Total Notifications</h3>
+                <p id="totalNotifications">{{totalAlerts}}</p>
+            </div>
+        </div>
+
+        <div class="notifications-section">
+            <h2>📬 Notification History</h2>
+            <div class="table-wrapper">
+                <table id="notificationsTable">
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                            <th>Sent To</th>
+                            <th>Subject</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notificationsBody">
+                        {% if recentAlerts %}
+                        {% for alert in recentAlerts %}
+                        <tr>
+                            <td>{{alert.timestamp}}</td>
+                            <td>{{alert.status}}</td>
+                            <td>{{alert.to}}</td>
+                            <td>{{alert.subject}}</td>
+                            
+                        </tr>
+                        {% endfor %}
+                        {% endif %}
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">📭</div>
+                <p>No notifications found</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("backBtn").addEventListener('click', function(){
+            window.location.href = '/backToDashboard'
+        })
+        
+    </script>
+</body>
+</html>

@@ -264,11 +264,11 @@
 
         /* Dark theme */
         body.dark-theme {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
         }
 
         body.dark-theme .main-content {
-            background: rgba(30, 30, 30, 0.95);
+            background: #2c3e50;
             color: white;
         }
 
@@ -522,7 +522,7 @@
                 <svg class="sidebar-icon" viewBox="0 0 24 24">
                     <path d="M12,2A2,2 0 0,1 14,4V5.1C16.84,5.57 19,8.03 19,11V16L21,18V19H3V18L5,16V11C5,8.03 7.16,5.57 10,5.1V4A2,2 0 0,1 12,2M14,22A2,2 0 0,1 12,20H14A2,2 0 0,1 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z"/>
                 </svg>
-                <span class="sidebar-text">Notifications</span>
+                <span class="sidebar-text" id = "notification" style="cursor: pointer;">Notifications</span>
             </div>
             <div class="sidebar-item">
                 <svg class="sidebar-icon" viewBox="0 0 24 24">
@@ -695,6 +695,16 @@ document.addEventListener('DOMContentLoaded', function() {
         noteSpan.style.cursor = 'pointer'; // ensure it looks clickable
         noteSpan.addEventListener('click', function() {
             window.location.href = '/notes'; // correct redirection
+        });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const alertSpan = document.getElementById('notification');
+    if (alertSpan) {
+        alertSpan.style.cursor = 'pointer'; // ensure it looks clickable
+        alertSpan.addEventListener('click', function() {
+            window.location.href = '/displayNotification'; // correct redirection
         });
     }
 });
