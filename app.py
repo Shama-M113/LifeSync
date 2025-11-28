@@ -165,6 +165,7 @@ def detect_uti(data): #helper function to detect uti
     leukocyte_status = data["leukocytes"]["status"]
     nitrite_status = data["nitrite"]["status"]
     ph_value = data["ph"]["value"]
+    ph_value = float(ph_value)
 
     if leukocyte_status == "Positive" and nitrite_status == "Negative":
         return "Possible risk of UTI. Indicative of inflammation"
@@ -172,10 +173,10 @@ def detect_uti(data): #helper function to detect uti
     elif leukocyte_status == "Negative" and nitrite_status == "Positive":
         return "Possible risk of UTI. Possible bacterial presence without inflammation."
     
-    elif nitrite_status == "Negative" and leukocyte_status == "Negative" and ph_value >= 8.0:
+    elif nitrite_status == "Negative" and leukocyte_status == "Negative" and ph_value >= 7.5:
         return "Mild risk of UTI"
     
-    elif nitrite_status == "Positive" and leukocyte_status == "Postive" and ph_value >= 8.0:
+    elif nitrite_status == "Positive" and leukocyte_status == "Positive" and ph_value >= 7.5:
         return "Positive. UTI detected."
 
     else:
@@ -241,16 +242,19 @@ def upload():
     if not data:
         return jsonify({"error" :"No data received."})
     
+    response = jsonify({"message":"Data received."})
+    
     #extract parameters from the received data
     leukocytes = data["leukocytes"]["status"]
     nitrites = data["nitrite"]["status"]
     ph = data["ph"]["value"]
 
     uti_result = detect_uti(data) #call the uti detection function.
+    print(uti_result)
 
     #call function to send alert in case of UTI detected.
-    #if "positive" in uti_result.lower():  
-    send_email_alert() 
+    if "positive" in uti_result.lower():  
+        send_email_alert() 
     
 
     #creating record to be inserted into the mongo db collection
@@ -312,4 +316,4 @@ def displayNotification():
 
 
 if (__name__) == '__main__':
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5002, debug=True)
